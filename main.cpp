@@ -1,33 +1,26 @@
 #include <iostream>
 
 class Figure {
-    protected:
-    int sides_count = 0;
-    std::string name = "Figure";
+    private:
+    const int sides_count;
+    const std::string name;
 
     public:
-    int getSides_count() {
-        return sides_count;
-    }
-    std::string getName() {
-        return name;
-    }
+    Figure() : Figure(0, "Figure") {}
+    Figure(int sides, std::string n) : sides_count(sides), name(n) {}
+
+    int getSides_count() { return sides_count; }
+    std::string getName() { return name; }
 };
 
 class Triangle: public Figure {
     public:
-    Triangle() {
-        sides_count = 3;
-        name = "Triangle";
-    }
+    Triangle() : Figure(3, "Triangle") {}
 };
 
 class Quadrangle: public Figure {
     public:
-    Quadrangle() {
-        sides_count = 4;
-        name = "Quadrangle";
-    }
+    Quadrangle() : Figure(4, "Quadrangle") {}
 };
 
 int main() {
